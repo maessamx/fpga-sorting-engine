@@ -1,0 +1,272 @@
+# Reading D:/altera/13.1/modelsim_ase/tcl/vsim/pref.tcl 
+# do sortingengine_run_msim_rtl_vhdl.do 
+# if {[file exists rtl_work]} {
+# 	vdel -lib rtl_work -all
+# }
+# vlib rtl_work
+# vmap work rtl_work
+# Copying D:\altera\13.1\modelsim_ase\win32aloem/../modelsim.ini to modelsim.ini
+# Modifying modelsim.ini
+# ** Warning: Copied D:\altera\13.1\modelsim_ase\win32aloem/../modelsim.ini to modelsim.ini.
+#          Updated modelsim.ini.
+# 
+# vcom -93 -work work {C:/Users/HP 820 G3/Desktop/fpga-sorting-engine-main/fpga-sorting-engine-main/history_memory.vhd}
+# Model Technology ModelSim ALTERA vcom 10.1d Compiler 2012.11 Nov  2 2012
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity history_memory
+# -- Compiling architecture Behavioral of history_memory
+# vcom -93 -work work {C:/Users/HP 820 G3/Desktop/fpga-sorting-engine-main/fpga-sorting-engine-main/seven_seg_decoder.vhd}
+# Model Technology ModelSim ALTERA vcom 10.1d Compiler 2012.11 Nov  2 2012
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity seven_seg_decoder
+# -- Compiling architecture Behavioral of seven_seg_decoder
+# vcom -93 -work work {C:/Users/HP 820 G3/Desktop/fpga-sorting-engine-main/fpga-sorting-engine-main/button_debouncer.vhd}
+# Model Technology ModelSim ALTERA vcom 10.1d Compiler 2012.11 Nov  2 2012
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity button_debouncer
+# -- Compiling architecture Behavioral of button_debouncer
+# vcom -93 -work work {C:/Users/HP 820 G3/Desktop/fpga-sorting-engine-main/fpga-sorting-engine-main/bubble_sorter.vhd}
+# Model Technology ModelSim ALTERA vcom 10.1d Compiler 2012.11 Nov  2 2012
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity bubble_sorter
+# -- Compiling architecture Behavioral of bubble_sorter
+# vcom -93 -work work {C:/Users/HP 820 G3/Desktop/fpga-sorting-engine-main/fpga-sorting-engine-main/display_mux.vhd}
+# Model Technology ModelSim ALTERA vcom 10.1d Compiler 2012.11 Nov  2 2012
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity display_mux
+# -- Compiling architecture Behavioral of display_mux
+# -- Loading entity seven_seg_decoder
+# vcom -93 -work work {C:/Users/HP 820 G3/Desktop/fpga-sorting-engine-main/fpga-sorting-engine-main/sortingengine.vhd}
+# Model Technology ModelSim ALTERA vcom 10.1d Compiler 2012.11 Nov  2 2012
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity sortingengine
+# -- Compiling architecture Behavioral of sortingengine
+# -- Loading entity button_debouncer
+# -- Loading entity bubble_sorter
+# -- Loading entity history_memory
+# -- Loading entity display_mux
+# -- Loading entity seven_seg_decoder
+# 
+# vcom -93 -work work {C:/Users/HP 820 G3/Desktop/fpga-sorting-engine-main/fpga-sorting-engine-main/tb_sortingengine.vhd}
+# Model Technology ModelSim ALTERA vcom 10.1d Compiler 2012.11 Nov  2 2012
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity tb_sortingengine
+# -- Compiling architecture sim of tb_sortingengine
+# -- Loading entity sortingengine
+# 
+# vsim -t 1ps -L altera -L lpm -L sgate -L altera_mf -L altera_lnsim -L cycloneive -L rtl_work -L work -voptargs="+acc"  tb_sortingengine
+# vsim -L altera -L lpm -L sgate -L altera_mf -L altera_lnsim -L cycloneive -L rtl_work -L work -voptargs=\"+acc\" -t 1ps tb_sortingengine 
+# Loading std.standard
+# Loading std.textio(body)
+# Loading ieee.std_logic_1164(body)
+# Loading ieee.numeric_std(body)
+# Loading work.tb_sortingengine(sim)
+# Loading work.sortingengine(behavioral)
+# Loading work.button_debouncer(behavioral)
+# Loading work.bubble_sorter(behavioral)
+# Loading work.history_memory(behavioral)
+# Loading work.display_mux(behavioral)
+# Loading work.seven_seg_decoder(behavioral)
+# 
+# add wave *
+# view structure
+# .main_pane.structure.interior.cs.body.struct
+# view signals
+# .main_pane.objects.interior.cs.body.tree
+# run -all
+# ** Note: ===== TEST 1 : input = 5 2 7 1
+#    Time: 100 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: seg_0 OK  (= 1)
+#    Time: 5500 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: seg_1 OK  (= 2)
+#    Time: 5500 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: seg_2 OK  (= 5)
+#    Time: 5500 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: seg_3 OK  (= 7)
+#    Time: 5500 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: ===== TEST 2 : input = 7 6 5 4
+#    Time: 6100 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: seg_0 OK  (= 4)
+#    Time: 11900 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: seg_1 OK  (= 5)
+#    Time: 11900 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: seg_2 OK  (= 6)
+#    Time: 11900 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: seg_3 OK  (= 7)
+#    Time: 11900 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: ===== TEST 3 : input = 3 0 3 0
+#    Time: 12500 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: seg_0 OK  (= 0)
+#    Time: 16700 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: seg_1 OK  (= 0)
+#    Time: 16700 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: seg_2 OK  (= 3)
+#    Time: 16700 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: seg_3 OK  (= 3)
+#    Time: 16700 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: ===== TEST 4 : input = 0 1 2 3
+#    Time: 17300 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: seg_0 OK  (= 0)
+#    Time: 21500 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: seg_1 OK  (= 1)
+#    Time: 21500 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: seg_2 OK  (= 2)
+#    Time: 21500 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: seg_3 OK  (= 3)
+#    Time: 21500 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: ===== TEST 5 : input = 6 3 0 4
+#    Time: 22100 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: seg_0 OK  (= 0)
+#    Time: 26700 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: seg_1 OK  (= 3)
+#    Time: 26700 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: seg_2 OK  (= 4)
+#    Time: 26700 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: seg_3 OK  (= 6)
+#    Time: 26700 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: ===== TEST 6 : input = 2 7 1 1
+#    Time: 27300 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: seg_0 OK  (= 1)
+#    Time: 32300 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: seg_1 OK  (= 1)
+#    Time: 32300 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: seg_2 OK  (= 2)
+#    Time: 32300 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: seg_3 OK  (= 7)
+#    Time: 32300 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: ===== MEMORY TEST : browse the last 5 operations
+#    Time: 32900 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: led OK  (viewing op 1)
+#    Time: 33300 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: seg_0 OK  (= 1)
+#    Time: 33300 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: seg_1 OK  (= 1)
+#    Time: 33300 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: seg_2 OK  (= 2)
+#    Time: 33300 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: seg_3 OK  (= 7)
+#    Time: 33300 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: led OK  (viewing op 2)
+#    Time: 33700 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: seg_0 OK  (= 0)
+#    Time: 33700 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: seg_1 OK  (= 3)
+#    Time: 33700 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: seg_2 OK  (= 4)
+#    Time: 33700 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: seg_3 OK  (= 6)
+#    Time: 33700 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: led OK  (viewing op 3)
+#    Time: 34100 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: seg_0 OK  (= 0)
+#    Time: 34100 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: seg_1 OK  (= 1)
+#    Time: 34100 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: seg_2 OK  (= 2)
+#    Time: 34100 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: seg_3 OK  (= 3)
+#    Time: 34100 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: led OK  (viewing op 4)
+#    Time: 34500 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: seg_0 OK  (= 0)
+#    Time: 34500 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: seg_1 OK  (= 0)
+#    Time: 34500 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: seg_2 OK  (= 3)
+#    Time: 34500 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: seg_3 OK  (= 3)
+#    Time: 34500 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: led OK  (viewing op 5)
+#    Time: 34900 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: seg_0 OK  (= 4)
+#    Time: 34900 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: seg_1 OK  (= 5)
+#    Time: 34900 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: seg_2 OK  (= 6)
+#    Time: 34900 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: seg_3 OK  (= 7)
+#    Time: 34900 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: led OK  (viewing op 0)
+#    Time: 35300 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: seg_0 OK  (= 0)
+#    Time: 35300 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: seg_1 OK  (= 0)
+#    Time: 35300 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: seg_2 OK  (= 0)
+#    Time: 35300 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: seg_3 OK  (= 0)
+#    Time: 35300 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: ===== MEMORY TEST : normal buttons are ignored while viewing
+#    Time: 35300 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: led OK  (viewing op 1)
+#    Time: 35700 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: seg_0 OK  (= 1)
+#    Time: 36500 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: seg_1 OK  (= 1)
+#    Time: 36500 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: seg_2 OK  (= 2)
+#    Time: 36500 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: seg_3 OK  (= 7)
+#    Time: 36500 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: led OK  (viewing op 0)
+#    Time: 38500 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: seg_0 OK  (= 0)
+#    Time: 38500 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: seg_1 OK  (= 0)
+#    Time: 38500 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: seg_2 OK  (= 0)
+#    Time: 38500 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: seg_3 OK  (= 0)
+#    Time: 38500 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: ===== MEMORY TEST : system still works after using memory
+#    Time: 38500 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: ===== TEST 7 : input = 7 0 5 2
+#    Time: 38500 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: seg_0 OK  (= 0)
+#    Time: 43500 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: seg_1 OK  (= 2)
+#    Time: 43500 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: seg_2 OK  (= 5)
+#    Time: 43500 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: seg_3 OK  (= 7)
+#    Time: 43500 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: led OK  (viewing op 1)
+#    Time: 44500 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: seg_0 OK  (= 0)
+#    Time: 44500 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: seg_1 OK  (= 2)
+#    Time: 44500 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: seg_2 OK  (= 5)
+#    Time: 44500 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: seg_3 OK  (= 7)
+#    Time: 44500 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: led OK  (viewing op 2)
+#    Time: 44900 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: seg_0 OK  (= 1)
+#    Time: 44900 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: seg_1 OK  (= 1)
+#    Time: 44900 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: seg_2 OK  (= 2)
+#    Time: 44900 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: seg_3 OK  (= 7)
+#    Time: 44900 ns  Iteration: 0  Instance: /tb_sortingengine
+# ** Note: ******** ALL TESTS PASSED ********
+#    Time: 44900 ns  Iteration: 0  Instance: /tb_sortingengine
