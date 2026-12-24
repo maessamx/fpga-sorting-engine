@@ -2,15 +2,6 @@ library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 use IEEE.NUMERIC_STD.ALL;
 
--- History memory: keeps the results of the last DEPTH sort operations.
---
--- How it works (like a stack of plates):
---   * every time "save" = '1', all old results move one place down
---     and the new result goes on top (hist(0)).
---   * if the memory is full, the oldest result falls out of the bottom.
---   * so hist(0) is always the LAST operation, hist(1) the one before it, ...
---
--- Reading:  sel = 1 -> last operation, sel = 2 -> the one before it, ... sel = DEPTH
 entity history_memory is
     generic (
         DEPTH : integer := 5

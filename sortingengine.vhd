@@ -9,11 +9,11 @@ entity sortingengine is
         btn_1    : in  STD_LOGIC;
         btn_2    : in  STD_LOGIC;
         btn_3    : in  STD_LOGIC;
-        btn_mem  : in  STD_LOGIC := '1';                -- [MEMORY] history button (active-low)
+        btn_mem  : in  STD_LOGIC := '1';              
         segments : out STD_LOGIC_VECTOR(6 downto 0);
         T        : out STD_LOGIC_VECTOR(3 downto 0);
-		  buz : out STD_LOGIC;
-        led      : out STD_LOGIC_VECTOR(3 downto 0)    -- [MEMORY] shows which old operation (active-low)
+		buz : out STD_LOGIC;
+        led      : out STD_LOGIC_VECTOR(3 downto 0)    
 
 		-- temp for show  i must comment this when start compile and run on fbga
         --seg_0    : out STD_LOGIC_VECTOR(6 downto 0);
@@ -49,12 +49,12 @@ architecture Behavioral of sortingengine is
     -- [MEMORY] signals
     signal btn0_raw, btn1_raw, btn2_raw, btn3_raw : std_logic;  -- pulses straight from debouncers
     signal btnm_pulse  : std_logic;                             -- memory button pulse
-    signal viewing     : std_logic;                             -- '1' while showing an old operation
-    signal view_idx    : integer range 0 to HIST_DEPTH := 0;    -- 0 = normal, 1 = last op, 2 = before it ...
-    signal hist_count  : integer range 0 to HIST_DEPTH;         -- how many ops are stored
-    signal hist_view   : mem_type;                              -- the old operation being shown
-    signal sort_done_d : std_logic := '0';                      -- sort_done delayed 1 clock
-    signal save_pulse  : std_logic;                             -- '1' for 1 clock when a sort finishes
+    signal viewing     : std_logic;                            
+    signal view_idx    : integer range 0 to HIST_DEPTH := 0; -- 0 work normal
+    signal hist_count  : integer range 0 to HIST_DEPTH;
+    signal hist_view   : mem_type;                           
+    signal sort_done_d : std_logic := '0';                    
+    signal save_pulse  : std_logic;                         
 
 begin
 	-- button debouncerr
@@ -64,7 +64,7 @@ begin
     U_DB3: entity work.button_debouncer generic map ( DEBOUNCE_MAX => DEBOUNCE_LIMIT ) port map ( clk => clk, btn_in => btn_3, btn_pulse => btn3_raw );
     U_DBM: entity work.button_debouncer generic map ( DEBOUNCE_MAX => DEBOUNCE_LIMIT ) port map ( clk => clk, btn_in => btn_mem, btn_pulse => btnm_pulse ); -- [MEMORY]
 
-    -- [MEMORY] while viewing an old operation, the normal buttons are ignored
+    -- while viewing an old operation  the btns are ignored
     viewing    <= '1' when view_idx /= 0 else '0';
     btn0_pulse <= btn0_raw and not viewing;
     btn1_pulse <= btn1_raw and not viewing;
@@ -150,11 +150,8 @@ begin
             done  => sort_done
         );
 
-    ---------------------------------------------------------------
-    -- [MEMORY] history of the last 5 operations
-    ---------------------------------------------------------------
 
-    -- 1) detect the moment a sort finishes (sort_done goes 0 -> 1)
+    -- detect the moment a sort finishes sortdone 0 to 1
     process(clk)
     begin
         if rising_edge(clk) then
@@ -163,7 +160,6 @@ begin
     end process;
     save_pulse <= sort_done and not sort_done_d;
 
-    -- 2) memory button: normal -> op 1 -> op 2 -> ... -> last stored op -> normal
     process(clk)
     begin
         if rising_edge(clk) then
@@ -177,7 +173,6 @@ begin
         end if;
     end process;
 
-    -- 3) the memory itself
     U_HIST: entity work.history_memory
         generic map ( DEPTH => HIST_DEPTH )
         port map (
@@ -195,10 +190,8 @@ begin
             count => hist_count
         );
 
-    -- 4) LEDs show the number of the operation being viewed (binary, active-low)
     led <= not std_logic_vector(to_unsigned(view_idx, 4));
 
-    -- 7 segement dispaly
     U_DISP: entity work.display_mux
         generic map ( MUX_MAX => MUX_LIMIT )
         port map (
@@ -210,37 +203,6 @@ begin
             segments => segments,
             T        => T
         );
-		  -- buzzer 
-    -- =============================================================
-    -- [BUZZER ADDITION 1 BEGIN] Preserve the original buzzer wiring.
-    -- This false generate keeps its lines unchanged but does not
-    -- build the old 1 ms beep or its memory-button trigger.
-    -- =============================================================
-    G_ORIGINAL_BUZZER_DISABLED: if false generate
-    -- ================= [BUZZER ADDITION 1 END] ====================
--- Buzzer triggers on Submit or Reset
-BUZ_trig <= btn3_pulse or btnm_pulse;
-
-U_BUZZER: entity work.buzzer
-    generic map(
-        DEBOUNCE_MAX => DEBOUNCE_LIMIT,
-        HALF_PERIOD  => MUX_LIMIT
-    )
-    port map(
-        clk     => clk,
-        rst     => '0',
-        trigger => BUZ_trig,
-        buzzer  => buz
-    );
-    -- =============================================================
-    -- [BUZZER ADDITION 2 BEGIN] End preserved wiring; add S4 beep.
-    -- S4 = btn_3, PIN_91. Existing buz output = PIN_110.
-    -- btn3_pulse is already debounced and ignored in history mode.
-    -- At the board's 50 MHz clock:
-    --   3,000,000 clocks = 60 ms, 12,500 clocks/half-cycle = 2 kHz.
-    -- Holding S4 gives one beep; releasing and pressing gives another.
-    -- =============================================================
-    end generate G_ORIGINAL_BUZZER_DISABLED;
 
     BUZ_trig <= btn3_pulse;
 

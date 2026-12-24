@@ -90,3 +90,4 @@ set_global_assignment -name VHDL_FILE output_files/buzzer.vhd
 set_global_assignment -name VHDL_FILE buzzer.vhd
 set_location_assignment PIN_110 -to buz
 set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top
+set_global_assignment -name VECTOR_WAVEFORM_FILE simulation/modelsim/Waveform.vwf

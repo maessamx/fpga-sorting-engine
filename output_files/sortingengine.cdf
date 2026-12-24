@@ -4,7 +4,7 @@ JedecChain;
 	DefaultMfr(6E);
 
 	P ActionCode(Cfg)
-		Device PartName(EP4CE6E22) Path("C:/Users/GIGABYTE/Downloads/fpga-sorting-engine-main/fpga-sorting-engine-main/fpga-sorting-engine-main/output_files/") File("sortingengine.sof") MfrSpec(OpMask(1));
+		Device PartName(EP4CE6E22) Path("C:/Users/MSI/Documents/vhdl/sort_engine/output_files/") File("sortingengine.sof") MfrSpec(OpMask(1));
 
 ChainEnd;
 
