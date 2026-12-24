@@ -9,7 +9,7 @@ architecture rtl of buzzer is
  signal divider : integer range 0 to HALF_PERIOD-1 := 0;
  signal tone : std_logic := '1';
 begin
- process(clk)
+ process(clk) 
  begin
   if rising_edge(clk) then
    if rst='1' then remaining<=0; divider<=0; tone<='1';
